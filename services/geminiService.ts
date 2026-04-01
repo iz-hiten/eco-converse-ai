@@ -3,20 +3,19 @@ import { GoogleGenAI } from '@google/genai';
 import { ChatMessage, GeminiResponse, ParameterSettings } from '../types';
 import { SYSTEM_INSTRUCTION, RESPONSE_SCHEMA } from '../constants';
 
-const API_KEY = process.env.API_KEY;
-
-if (!API_KEY) {
-  throw new Error("API_KEY environment variable not set");
-}
-
-const ai = new GoogleGenAI({ apiKey: API_KEY });
-
 export async function getAiResponse(
   history: ChatMessage[],
-  parameters: ParameterSettings
+  parameters: ParameterSettings,
+  userApiKey?: string
 ): Promise<GeminiResponse> {
   
-  const model = ai.models.generateContent;
+  const apiKey = userApiKey || process.env.GEMINI_API_KEY;
+
+  if (!apiKey) {
+    throw new Error("No API key provided. Please switch to Non-AI mode or enter an API key.");
+  }
+
+  const ai = new GoogleGenAI({ apiKey });
 
   const fullSystemInstruction = `${SYSTEM_INSTRUCTION}
   
@@ -62,6 +61,6 @@ export async function getAiResponse(
 
   } catch (error) {
     console.error("Error calling Gemini API:", error);
-    throw new Error("Failed to get a response from the AI service.");
+    throw new Error("Failed to get a response from the AI service. Check your API key.");
   }
 }

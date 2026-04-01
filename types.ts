@@ -1,4 +1,6 @@
 
+export type AppMode = 'ai' | 'non-ai';
+
 export interface ChatMessage {
   id: number;
   role: 'user' | 'model';
