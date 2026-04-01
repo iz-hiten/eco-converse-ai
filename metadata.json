@@ -1,0 +1,5 @@
+{
+  "name": "Eco-Converse AI",
+  "description": "An AI-powered conversational carbon footprint estimator that dynamically generates questions to calculate a rough, personalized footprint. Features include an AI-driven interactive questionnaire, real-time estimation, personalized eco-friendly suggestions, and the ability to refine AI-generated question parameters.",
+  "requestFramePermissions": []
+}
